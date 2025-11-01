@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Sabores da Casa — Culinária</title>
+    <meta name="description" content="Receitas fáceis, dicas de cozinha e cardápio semanal" />
+
+    <style>
+        /* Reset básico */
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0
+        }
+        
+        html,
+        body {
+            font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+            line-height: 1.4;
+            color: #222
+        }
+        
+        a {
+            text-decoration: none;
+            color: inherit
+        }
+        /* Layout */
+        
+        header {
+            background: linear-gradient(90deg, #FF8A65, #FF7043);
+            color: #fff;
+            padding: 2.25rem 1rem
+        }
+        
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 1rem
+        }
+        
+        .brand {
+            display: flex;
+            gap: 1rem;
+            align-items: center
+        }
+        
+        .logo {
+            width: 56px;
+            height: 56px;
+            background: #fff;
+            border-radius: 10px;
+            display: grid;
+            place-items: center;
+            font-weight: 700;
+            color: #FF7043
+        }
+        
+        nav {
+            margin-left: auto
+        }
+        
+        nav a {
+            margin-left: 1rem;
+            padding: .35rem .6rem;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.08)
+        }
+        /* Hero */
+        
+        .hero {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.25rem;
+            align-items: center;
+            padding: 1.5rem 0
+        }
+        
+        .hero h1 {
+            font-size: 2rem;
+            line-height: 1.05
+        }
+        
+        .hero p {
+            opacity: .95;
+            margin-top: .5rem
+        }
+        
+        .cta {
+            margin-top: 1rem;
+            display: flex;
+            gap: .6rem
+        }
+        
+        .btn {
+            background: #fff;
+            color: #FF7043;
+            padding: .6rem 1rem;
+            border-radius: 10px;
+            font-weight: 600
+        }
+        /* Search */
+        
+        .search-box {
+            margin-top: 1rem;
+            display: flex;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, .08)
+        }
+        
+        .search-box input {
+            flex: 1;
+            padding: .8rem;
+            border: 0
+        }
+        
+        .search-box button {
+            background: #FF7043;
+            color: #fff;
+            border: 0;
+            padding: .8rem 1rem
+        }
+        /* Sections */
+        
+        section {
+            padding: 2rem 0
+        }
+        
+        h2 {
+            font-size: 1.2rem;
+            margin-bottom: .75rem
+        }
+        /* Cards */
+        
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem
+        }
+        
+        .card {
+            background: #fff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 6px 18px rgba(15, 15, 15, .06);
+            display: flex;
+            flex-direction: column
+        }
+        
+        .card img {
+            width: 100%;
+            height: 170px;
+            object-fit: cover
+        }
+        
+        .card .card-body {
+            padding: 1rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column
+        }
+        
+        .tags {
+            display: flex;
+            gap: .5rem;
+            flex-wrap: wrap;
+            margin-top: .6rem
+        }
+        
+        .tag {
+            font-size: .75rem;
+            padding: .25rem .45rem;
+            border-radius: 999px;
+            background: #FFF3E9;
+            color: #FF7043
+        }
+        
+        .meta {
+            margin-top: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #666;
+            font-size: .85rem
+        }
+        /* Footer */
+        
+        footer {
+            background: #fff;
+            border-top: 1px solid #eee;
+            padding: 1.5rem 0;
+            margin-top: 2rem
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem
+        }
+        /* Modal recipe */
+        
+        .modal {
+            position: fixed;
+            inset: 0;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0, 0, 0, .45);
+            padding: 2rem
+        }
+        
+        .modal.open {
+            display: flex
+        }
+        
+        .modal-card {
+            background: #fff;
+            border-radius: 12px;
+            max-width: 900px;
+            width: 100;
+            max-height: 90vh;
+            overflow: auto;
+            padding: 1rem
+        }
+        /* Responsividade */
+        
+        @media (max-width:900px) {
+            .grid {
+                grid-template-columns: repeat(2, 1fr)
+            }
+            .hero {
+                grid-template-columns: 1fr
+            }
+        }
+        
+        @media (max-width:600px) {
+            header {
+                padding: 1rem
+            }
+            .grid {
+                grid-template-columns: 1fr
+            }
+            .brand h1 {
+                font-size: 1rem
+            }
+            .hero h1 {
+                font-size: 1.4rem
+            }
+            nav {
+                display: none
+            }
+            .footer-grid {
+                grid-template-columns: 1fr
+            }
+        }
+        /* small helpers */
+        
+        .muted {
+            color: #666;
+            font-size: .95rem
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="container" style="display:flex;align-items:center">
+            <div class="brand">
+                <div class="logo">SC</div>
+                <div>
+                    <strong>Sabores da Casa</strong>
+                    <div class="muted">Receitas caseiras fáceis e rápidas</div>
+                </div>
+            </div>
+
+            <nav>
+                <a href="#receitas">Receitas</a>
+                <a href="#categorias">Categorias</a>
+                <a href="#contato">Contato</a>
+            </nav>
+        </div>
+
+        <div class="container hero">
+            <div>
+                <h1>Receitas gostosas, feitas por você — passo a passo</h1>
+                <p>Receitas testadas, dicas de preparo, cardápio semanal e ideias para todo dia.</p>
+
+                <div class="search-box" role="search" aria-label="Pesquisar receitas">
+                    <input id="searchInput" placeholder="Pesquisar por 'bolo', 'rápido', 'vegetariano'..." />
+                    <button id="searchBtn">Buscar</button>
+                </div>
+
+                <div class="cta">
+                    <a class="btn" href="#receitas">Ver receitas</a>
+                    <a style="background:transparent;color:#fff;border:1px solid rgba(255,255,255,.2);padding:.6rem 1rem;border-radius:10px">Enviar receita</a>
+                </div>
+            </div>
+
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section id="receitas">
+            <h2>Receitas em destaque</h2>
+            <div class="grid" id="recipesGrid">
+
+                <!-- Card template (dados carregados em JS) -->
+
+            </div>
+        </section>
+
+        <section id="categorias">
+            <h2>Categorias</h2>
+            <div style="display:flex;gap:.75rem;flex-wrap:wrap">
+                <div class="tag">Café da manhã</div>
+                <div class="tag">Almoço</div>
+                <div class="tag">Jantar</div>
+                <div class="tag">Sobremesa</div>
+                <div class="tag">Vegana</div>
+                <div class="tag">Rápido</div>
+            </div>
+        </section>
+
+        <section id="sobre">
+            <h2>Sobre</h2>
+            <p class="muted">Sabores da Casa é um projeto pensada para quem quer cozinhar com confiança. Cada receita traz ingredientes, modo de preparo e dicas para variar — tudo em linguagem simples.</p>
+        </section>
+
+        <section id="contato">
+            <h2>Contato</h2>
+            <form id="contactForm" style="display:grid;gap:.5rem;max-width:560px">
+                <input type="text" id="name" placeholder="Seu nome" required style="padding:.6rem;border-radius:8px;border:1px solid #ddd" />
+                <input type="email" id="email" placeholder="Seu e‑mail" required style="padding:.6rem;border-radius:8px;border:1px solid #ddd" />
+                <textarea id="message" placeholder="Mensagem" rows="4" style="padding:.6rem;border-radius:8px;border:1px solid #ddd"></textarea>
+                <button type="submit" class="btn">Enviar mensagem</button>
+            </form>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="container footer-grid">
+            <div>
+                <strong>Sabores da Casa</strong>
+                <div class="muted">Receitas, dicas e cardápios</div>
+            </div>
+            <div style="text-align:right">
+                <div class="muted">© <span id="year"></span> Sabores da Casa</div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal de receita -->
+    <div id="recipeModal" class="modal" role="dialog" aria-modal="true">
+        <div class="modal-card" id="modalContent">
+            <!-- preenchido pelo JS -->
+        </div>
+    </div>
+
+    <script>
+        // Dados de exemplo — substitua por suas receitas reais
+        const recipes = [{
+            id: 1,
+            title: 'Bolo de Cenoura com Cobertura de Chocolate',
+            time: '50 min',
+            difficulty: 'Fácil',
+            tags: ['Sobremesa', 'Rápido'],
+            img: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=60',
+            ingredients: ['3 cenouras médias', '3 ovos', '1 xícara de óleo', '2 xícaras de açúcar', '2 e 1/2 xícaras de farinha', '1 colher de sopa de fermento'],
+            steps: ['Bater as cenouras, ovos e óleo no liquidificador', 'Misturar com os secos e levar ao forno 180°C por 35-40 minutos', 'Preparar cobertura com chocolate e leite, despejar sobre o bolo']
+        }, {
+            id: 2,
+            title: 'Salada de Quinoa com Legumes',
+            time: '20 min',
+            difficulty: 'Média',
+            tags: ['Vegana', 'Almoço', 'Rápido'],
+            img: 'https://images.unsplash.com/photo-1568600891621-1ff0aefb5d3f?auto=format&fit=crop&w=800&q=60',
+            ingredients: ['1 xícara de quinoa', 'tomate cereja', 'pepino', 'cebola roxa', 'azeite e limão', 'sal e pimenta'],
+            steps: ['Cozinhar a quinoa', 'Picar os legumes e misturar', 'Temperar com azeite, limão, sal e pimenta']
+        }, {
+            id: 3,
+            title: 'Frango Assado com Ervas',
+            time: '1h15',
+            difficulty: 'Média',
+            tags: ['Almoço', 'Jantar'],
+            img: 'https://images.unsplash.com/photo-1603046891752-20a4b378a7c3?auto=format&fit=crop&w=800&q=60',
+            ingredients: ['1 frango inteiro', 'ervas frescas', 'alho', 'azeite', 'sal e pimenta'],
+            steps: ['Temperar o frango com ervas e alho', 'Assar em forno 200°C por cerca de 1h a 1h15, até dourar']
+        }, {
+            id: 4,
+            title: 'Panquecas Americanas',
+            time: '25 min',
+            difficulty: 'Fácil',
+            tags: ['Café da manhã', 'Rápido', 'Sobremesa'],
+            img: 'https://images.unsplash.com/photo-1586190848861-99aa4a171e90?auto=format&fit=crop&w=800&q=60',
+            ingredients: ['1 xícara de farinha', '1 ovo', '1 xícara de leite', '1 colher de sopa de açúcar', '1 colher de sopa de fermento'],
+            steps: ['Misturar os ingredientes secos e depois os líquidos', 'Cozinhar porções na frigideira até dourar']
+        }, {
+            id: 5,
+            title: 'Brigadeiro de Colher',
+            time: '15 min',
+            difficulty: 'Fácil',
+            tags: ['Sobremesa', 'Rápido'],
+            img: 'https://images.unsplash.com/photo-1599785209795-3ecb4b4f9c4a?auto=format&fit=crop&w=800&q=60',
+            ingredients: ['1 lata de leite condensado', '1 colher de sopa de manteiga', '3 colheres de sopa de chocolate em pó'],
+            steps: ['Levar todos os ingredientes ao fogo baixo mexendo até desgrudar do fundo', 'Servir em porções ou em copinhos']
+        }];
+
+        const grid = document.getElementById('recipesGrid');
+        const yearSpan = document.getElementById('year');
+        yearSpan.textContent = new Date().getFullYear();
+
+        function renderRecipes(list) {
+            grid.innerHTML = '';
+            list.forEach(r => {
+                        const card = document.createElement('article');
+                        card.className = 'card';
+                        card.innerHTML = `\
+          <img src="${r.img}" alt="${r.title}">\
+          <div class="card-body">\
+            <h3>${r.title}</h3>\
+            <div class="muted">${r.difficulty} • ${r.time}</div>\
+            <div class="tags">${r.tags.map(t=>`<div class="tag">${t}</div>`).join('')}</div>\
+            <div class="meta">\
+              <div class="muted">Ingredientes: ${r.ingredients.length}</div>\
+              <button onclick="openRecipe(${r.id})" style="background:transparent;border:0;color:#FF7043;font-weight:700;cursor:pointer">Ver receita</button>\
+            </div>\
+          </div>`;
+        grid.appendChild(card);
+      })
+    }
+
+    function openRecipe(id){
+      const r = recipes.find(x=>x.id===id);
+      const modal = document.getElementById('recipeModal');
+      const content = document.getElementById('modalContent');
+      content.innerHTML = `\
+        <div style=\"display:flex;gap:1rem;align-items:flex-start;flex-wrap:wrap\">\
+          <div style=\"flex:1;min-width:260px\">\
+            <img src=\"${r.img}\" alt=\"${r.title}\" style=\"width:100%;height:260px;object-fit:cover;border-radius:10px\">\
+          </div>\
+          <div style=\"flex:2;min-width:260px\">\
+            <h2>${r.title}</h2>\
+            <div class=\"muted\">${r.difficulty} • ${r.time}</div>\
+            <h3>Ingredientes</h3>\
+            <ul>${r.ingredients.map(i=>`<li>${i}</li>`).join('')}</ul>\
+            <h3>Modo de preparo</h3>\
+            <ol>${r.steps.map(s=>`<li>${s}</li>`).join('')}</ol>\
+            <div style=\"margin-top:1rem;display:flex;gap:.5rem\">\
+              <button onclick=\"closeModal()\" class=\"btn\">Fechar</button>\
+            </div>\
+          </div>\
+        </div>`;
+      modal.classList.add('open');
+    }
+
+    function closeModal(){
+      document.getElementById('recipeModal').classList.remove('open');
+    }
+
+    // Busca simples
+    document.getElementById('searchBtn').addEventListener('click', ()=>{
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      if(!q){ renderRecipes(recipes); return }
+      const filtered = recipes.filter(r => (
+        r.title.toLowerCase().includes(q) || r.tags.join(' ').toLowerCase().includes(q) || r.ingredients.join(' ').toLowerCase().includes(q)
+      ));
+      renderRecipes(filtered);
+    });
+
+    // Enter key in input
+    document.getElementById('searchInput').addEventListener('keydown', (e)=>{ if(e.key==='Enter'){ e.preventDefault(); document.getElementById('searchBtn').click() }});
+
+    // Form contact (demo)
+    document.getElementById('contactForm').addEventListener('submit', (e)=>{
+      e.preventDefault();
+      alert('Obrigado! Sua mensagem foi enviada (demo).');
+      e.target.reset();
+    });
+
+    // Fechar modal clicando fora
+    document.getElementById('recipeModal').addEventListener('click', (e)=>{ if(e.target.id==='recipeModal') closeModal(); });
+
+    // Inicializa
+    renderRecipes(recipes);
+    </script>
+</body>
+
+</html>
